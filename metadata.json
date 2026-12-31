@@ -1,0 +1,6 @@
+{
+  "name": "MyMoney Tracker",
+  "description": "Aplikasi pengelolaan keuangan pribadi mahasiswa untuk mencatat pemasukan, pengeluaran, mengatur anggaran kategori, dan memantau tabungan KKN secara real-time.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

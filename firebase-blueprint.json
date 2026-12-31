@@ -1,0 +1,343 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Pengaturan pribadi, preferensi uang jajan rutin, target tabungan KKN, dan kategori kustom milik pengguna.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID pemilik profil (harus sama dengan request.auth.uid).",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Nama pengguna yang ditampilkan di dashboard.",
+          "maxLength": 80
+        },
+        "currency": {
+          "type": "string",
+          "description": "Mata uang yang digunakan (IDR).",
+          "enum": ["IDR"]
+        },
+        "allowanceAmount": {
+          "type": "number",
+          "description": "Jumlah uang jajan rutin yang diterima pengguna (Rupiah)."
+        },
+        "allowancePeriod": {
+          "type": "string",
+          "description": "Periode penerimaan uang jajan rutin.",
+          "enum": ["weekly", "biweekly", "monthly"]
+        },
+        "lastAllowanceDate": {
+          "type": "string",
+          "description": "Tanggal terakhir konfirmasi penerimaan uang jajan rutin (YYYY-MM-DD atau string kosong).",
+          "maxLength": 10,
+          "pattern": "^(|\\d{4}-\\d{2}-\\d{2})$"
+        },
+        "kknTarget": {
+          "type": "number",
+          "description": "Target nominal tabungan KKN dalam Rupiah."
+        },
+        "incomeCategories": {
+          "type": "array",
+          "description": "Daftar kategori pemasukan milik pengguna (maksimal 50 item)."
+        },
+        "expenseCategories": {
+          "type": "array",
+          "description": "Daftar kategori pengeluaran milik pengguna (maksimal 50 item)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembuatan dokumen (server timestamp)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembaruan terakhir dokumen (server timestamp)."
+        }
+      },
+      "required": [
+        "ownerId",
+        "displayName",
+        "currency",
+        "allowanceAmount",
+        "allowancePeriod",
+        "lastAllowanceDate",
+        "kknTarget",
+        "incomeCategories",
+        "expenseCategories",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Catatan transaksi keuangan mahasiswa (pemasukan, pengeluaran, setor tabungan KKN, atau tarik tabungan KKN).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID pemilik transaksi.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "description": "Jenis transaksi.",
+          "enum": ["income", "expense", "saving_deposit", "saving_withdraw"]
+        },
+        "date": {
+          "type": "string",
+          "description": "Tanggal transaksi dalam format YYYY-MM-DD.",
+          "maxLength": 10,
+          "minLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Nama pengeluaran, sumber ringkas pemasukan, atau judul tabungan.",
+          "maxLength": 120,
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "description": "Kategori transaksi.",
+          "maxLength": 60,
+          "minLength": 1
+        },
+        "amount": {
+          "type": "number",
+          "description": "Nominal transaksi dalam Rupiah (harus lebih besar dari 0)."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Metode pembayaran (mis. Tunai, QRIS / E-Wallet, Transfer Bank, Debit).",
+          "maxLength": 40
+        },
+        "note": {
+          "type": "string",
+          "description": "Keterangan tambahan opsional.",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pencatatan (server timestamp)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembaruan terakhir (server timestamp)."
+        }
+      },
+      "required": [
+        "ownerId",
+        "type",
+        "date",
+        "title",
+        "category",
+        "amount",
+        "paymentMethod",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Budget": {
+      "title": "Budget",
+      "description": "Batas anggaran pengeluaran bulanan untuk sebuah kategori.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID pemilik anggaran.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "description": "Nama kategori pengeluaran yang diatur anggarannya.",
+          "maxLength": 60,
+          "minLength": 1
+        },
+        "limit": {
+          "type": "number",
+          "description": "Batas pengeluaran bulanan dalam Rupiah (>= 0)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembuatan dokumen (server timestamp)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembaruan terakhir (server timestamp)."
+        }
+      },
+      "required": [
+        "ownerId",
+        "category",
+        "limit",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Debt": {
+      "title": "Debt",
+      "description": "Catatan hutang (kewajiban yang harus dibayar) dan piutang (uang yang dipinjam orang lain).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID pemilik catatan hutang/piutang.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "description": "Jenis catatan: payable (hutang saya) atau receivable (piutang).",
+          "enum": ["payable", "receivable"]
+        },
+        "personName": {
+          "type": "string",
+          "description": "Nama orang atau pihak terkait.",
+          "maxLength": 80,
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "description": "Keperluan atau keterangan singkat.",
+          "maxLength": 120,
+          "minLength": 1
+        },
+        "amount": {
+          "type": "number",
+          "description": "Nominal total hutang atau piutang (> 0)."
+        },
+        "paidAmount": {
+          "type": "number",
+          "description": "Nominal yang sudah dibayar atau diterima kembali (>= 0 dan <= amount)."
+        },
+        "date": {
+          "type": "string",
+          "description": "Tanggal pencatatan dalam format YYYY-MM-DD.",
+          "maxLength": 10,
+          "minLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "dueDate": {
+          "type": "string",
+          "description": "Tanggal jatuh tempo opsional (YYYY-MM-DD atau string kosong).",
+          "maxLength": 10,
+          "pattern": "^(|\\d{4}-\\d{2}-\\d{2})$"
+        },
+        "status": {
+          "type": "string",
+          "description": "Status pelunasan.",
+          "enum": ["unpaid", "partial", "paid"]
+        },
+        "note": {
+          "type": "string",
+          "description": "Catatan tambahan opsional.",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembuatan dokumen (server timestamp)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembaruan terakhir (server timestamp)."
+        }
+      },
+      "required": [
+        "ownerId",
+        "type",
+        "personName",
+        "title",
+        "amount",
+        "paidAmount",
+        "date",
+        "dueDate",
+        "status",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavingsGoal": {
+      "title": "SavingsGoal",
+      "description": "Pos atau target tabungan pribadi pengguna (nama dan target bebas diatur).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID pemilik tabungan.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Nama tabungan (mis. Tabungan KKN, Dana Darurat, Beli Laptop).",
+          "maxLength": 60,
+          "minLength": 1
+        },
+        "target": {
+          "type": "number",
+          "description": "Target nominal tabungan dalam Rupiah (>= 0)."
+        },
+        "note": {
+          "type": "string",
+          "description": "Keterangan atau tujuan tabungan opsional.",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembuatan dokumen (server timestamp)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembaruan terakhir (server timestamp)."
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "target",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Dokumen profil dan pengaturan pribadi pengguna (hanya bisa diakses pemilik)."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Subkoleksi seluruh catatan transaksi milik pengguna."
+    },
+    "/users/{userId}/budgets/{budgetId}": {
+      "schema": { "$ref": "#/entities/Budget" },
+      "description": "Subkoleksi batas anggaran per kategori pengeluaran milik pengguna."
+    },
+    "/users/{userId}/debts/{debtId}": {
+      "schema": { "$ref": "#/entities/Debt" },
+      "description": "Subkoleksi catatan hutang dan piutang milik pengguna."
+    },
+    "/users/{userId}/savingsGoals/{goalId}": {
+      "schema": { "$ref": "#/entities/SavingsGoal" },
+      "description": "Subkoleksi pos atau tujuan tabungan milik pengguna."
+    }
+  }
+}
